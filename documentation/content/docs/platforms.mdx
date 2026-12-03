@@ -1,6 +1,6 @@
 ---
 title: Platform Integration
-description: Integrate Compose on Android, iOS, and Desktop or SVG in React web apps.
+description: Integrate Volcano with Compose, React web, or Flutter mobile apps.
 ---
 
 ## Compose targets
@@ -58,3 +58,7 @@ Install [`@taewooyo/heatmap-react`](/docs/react) through npm. It bundles the Kot
 ## Platform parity and limits
 
 The three Compose hosts share their data model, UI, navigation state, adaptive content, and optional Coil integration. React shares layout and color calculations through Kotlin/JS but has its own TypeScript model, SVG renderer, and host-controlled drill-down and selection. System Back dispatch is host-specific. Pointer hover only has meaning on pointer-capable environments; touch applications need tap or another detail affordance.
+
+## Flutter on Android and iOS
+
+Add [`volcano_flutter`](/docs/flutter) from pub.dev to a Flutter 3.35+ app. Use `HeatmapBackScope` to connect Android system Back to the visible group. On iOS, use the Back button or breadcrumb while inside a group. The app provides sizing, safe-area insets, and any image loading.

@@ -7,7 +7,7 @@
   <a href="https://taewooyo.github.io/volcano/en/docs/getting-started"><img src="https://img.shields.io/badge/docs-online-e85d04" alt="Documentation" /></a>
 </p>
 
-> A hierarchical heatmap SDK for Kotlin Multiplatform, Compose Multiplatform, and React web.
+> A hierarchical heatmap SDK for Kotlin Multiplatform, Compose Multiplatform, React web, and Flutter.
 
 Volcano turns dense, changing data into an adaptive treemap that users can scan, select, and drill
 into. It is finance-friendly, but the data model is domain-neutral: use it for markets, service
@@ -17,13 +17,13 @@ health, budgets, inventories, capacity, or any other hierarchy with measurable v
   <img src="documentation/public/images/volcano-banner.png" alt="Volcano hierarchical heatmap landscape" width="100%" />
 </p>
 
-[Documentation](https://taewooyo.github.io/volcano/) · [Korean documentation](https://taewooyo.github.io/volcano/ko/docs/) · [React guide](https://taewooyo.github.io/volcano/en/docs/react) · [React API](https://taewooyo.github.io/volcano/en/docs/react-api) · [Kotlin API](https://taewooyo.github.io/volcano/api-reference/index.html) · [Sample gallery](https://taewooyo.github.io/volcano/en/docs/samples)
+[Documentation](https://taewooyo.github.io/volcano/) · [Korean documentation](https://taewooyo.github.io/volcano/ko/docs/) · [React guide](https://taewooyo.github.io/volcano/en/docs/react) · [React API](https://taewooyo.github.io/volcano/en/docs/react-api) · [Flutter guide](https://taewooyo.github.io/volcano/en/docs/flutter) · [Kotlin API](https://taewooyo.github.io/volcano/api-reference/index.html) · [Sample gallery](https://taewooyo.github.io/volcano/en/docs/samples)
 
 ## At a glance
 
 | Property | Details |
 | --- | --- |
-| Platforms | Android, iOS, and Desktop through Compose Multiplatform; React web through an SVG package backed by Kotlin/JS calculations |
+| Platforms | Compose Multiplatform on Android, iOS, and Desktop. Flutter on Android and iOS. React on the web. |
 | Rendering | Squarified treemap layout with adaptive content and measured cell padding |
 | Navigation | Overview, group drill-down, breadcrumbs, selection, and parent navigation |
 | Images | Nullable image URLs with an optional Coil integration; no forced network stack |
@@ -33,7 +33,7 @@ health, budgets, inventories, capacity, or any other hierarchy with measurable v
 
 | Need | Volcano approach |
 | --- | --- |
-| One calculation core across platforms | `commonMain` layout and color rules; Compose UI for Android/iOS/Desktop and a separate React SVG UI for web. |
+| Consistent layout and color rules | Compose and React share the Kotlin core. Flutter uses a Dart port of the same rules. |
 | Dense information without unreadable cells | Measured adaptive content hides logo, label, and metric progressively. |
 | Overview and detail without separate screens | Group headers drill down; breadcrumbs and Back return to the parent group. |
 | A library, not a finance-only widget | `value` controls area, while a domain-neutral signed `metric` controls color. |
@@ -48,6 +48,7 @@ health, budgets, inventories, capacity, or any other hierarchy with measurable v
 | `volcano-compose` | Compose `Heatmap`, state, navigation, default cells, accessibility, and interaction. |
 | `volcano-compose-coil` | Optional `CoilHeatmapLogo` implementation for remote `imageUrl` values. |
 | `@taewooyo/heatmap-react` | npm package with TypeScript API, React SVG renderer, and bundled Kotlin/JS core. |
+| [`volcano_flutter`](packages/volcano_flutter) | Flutter heatmap widgets and a Dart calculation core for Android and iOS. |
 
 The three Gradle artifacts use the same version. Most Compose applications need `volcano` and
 `volcano-compose`; add Coil only when remote logo loading is desired. The React npm package is
@@ -105,7 +106,19 @@ The host provides positive integer dimensions and a new immutable tree when valu
 [React API reference](https://taewooyo.github.io/volcano/en/docs/react-api) for callbacks, selection,
 colors, and accessibility.
 
-### Version catalog
+## Flutter installation
+
+From a Flutter 3.35+ app targeting Android or iOS, run:
+
+```bash
+flutter pub add volcano_flutter
+```
+
+Create a `HeatmapState` from an immutable `HeatmapNode` tree and give `Heatmap` a bounded width and height. Use `HeatmapBackScope` for Android system Back integration and call `state.updateRoot(nextRoot)` when data changes.
+
+[pub.dev package](https://pub.dev/packages/volcano_flutter) · [Flutter integration guide](https://taewooyo.github.io/volcano/en/docs/flutter) · [한국어 Flutter 가이드](https://taewooyo.github.io/volcano/ko/docs/flutter) · [Example and local installation](packages/volcano_flutter)
+
+## Compose version catalog
 
 If the project uses `libs.versions.toml`, define the version and libraries once:
 

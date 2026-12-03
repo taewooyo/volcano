@@ -11,8 +11,9 @@ description: Choose the smallest Volcano artifact set and keep domain data outsi
 | `volcano-compose` | `Heatmap`, state, navigation controls, default rendering, interaction, accessibility | A Compose Multiplatform UI renders a heatmap. |
 | `volcano-compose-coil` | `CoilHeatmapLogo` optional remote-image renderer | The application chooses Coil for `imageUrl` values. |
 | `@taewooyo/heatmap-react` | TypeScript API and React SVG renderer with a bundled Kotlin/JS core | A React web app renders a heatmap. |
+| `volcano_flutter` | Dart layout and data transforms, Flutter widget, navigation state, and accessibility | A Flutter Android or iOS app renders a heatmap. |
 
-The first two Gradle artifacts are normally paired in a UI source set. The npm package is installed independently; web consumers do not install the Gradle artifacts. React and Compose share layout/color calculations but not UI components or identical public data types. Coil is deliberately separate:
+The first two Gradle artifacts are normally paired in a UI source set. Install the React npm package and the Flutter pub package independently. Flutter implements the Kotlin layout and color rules in Dart. React and Compose share layout/color calculations but not UI components or identical public data types. Coil is deliberately separate:
 an SDK must not force an image loader, a networking stack, or its cache policy onto every client.
 
 ## Ownership model

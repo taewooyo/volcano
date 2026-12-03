@@ -18,13 +18,13 @@ export default function Home() {
       <div className="hero-content">
         <p className="eyebrow brand-eyebrow"><Image src={`${basePath}/icon.svg`} width={22} height={22} alt="" aria-hidden /> VOLCANO 2.0</p>
         <h1>Turn changing data<br />into <em>clear terrain.</em></h1>
-        <p className="hero-copy">A hierarchical heatmap SDK with shared Kotlin layout and color calculations. Compose on Android, iOS, and Desktop; React SVG on the web.</p>
-        <div className="hero-actions"><Link className="button primary" href="/en/docs/getting-started">Compose guide <span>→</span></Link><Link className="button secondary" href="/en/docs/react">React guide</Link></div>
+        <p className="hero-copy">Hierarchical heatmaps for Compose Multiplatform, React web, and Flutter on Android and iOS.</p>
+        <div className="hero-actions"><Link className="button primary" href="/en/docs/getting-started">Compose guide <span>→</span></Link><Link className="button secondary" href="/en/docs/react">React guide</Link><Link className="button secondary" href="/en/docs/flutter">Flutter guide</Link></div>
         <dl className="hero-stats"><div><dt>4</dt><dd>platform targets</dd></div><div><dt>5K</dt><dd>leaf benchmark</dd></div><div><dt>0</dt><dd>forced image loaders</dd></div></dl>
       </div>
     </section>
 
-    <section className="proof"><p>SHARED CORE, PLATFORM-SPECIFIC UI</p><div><span>Android</span><span>iOS</span><span>Desktop</span><span>React web</span></div></section>
+    <section className="proof"><p>PLATFORM SUPPORT</p><div><span>Compose Android, iOS, Desktop</span><span>React web</span><span>Flutter Android and iOS</span></div></section>
 
     <section className="feature-wrap">
       <div className="section-intro"><p className="eyebrow dark"><span>01</span> DATA, NOT A WIDGET</p><h2>Hierarchy is the<br /><em>navigation model.</em></h2><p>Start with a meaningful overview. Drill into a group when the decision needs detail. Keep leaves useful without turning the first viewport into noise.</p></div>

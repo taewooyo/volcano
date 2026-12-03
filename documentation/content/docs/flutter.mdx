@@ -1,0 +1,82 @@
+---
+title: Flutter Integration
+description: Install Volcano from pub.dev and render an interactive heatmap on Android and iOS.
+---
+
+## Install on Android and iOS
+
+Use Flutter 3.35 or later. Run this from your Flutter app:
+
+```bash
+flutter pub add volcano_flutter
+```
+
+The [pub.dev package](https://pub.dev/packages/volcano_flutter) contains a Dart port of Volcano's layout, color, and aggregation rules. The `0.1.0` release targets Android and iOS. Flutter Web and Desktop are planned for later validation.
+
+## Render a heatmap
+
+Create the state once for the screen and call `dispose()` on it when the screen is disposed. Give `Heatmap` a bounded width and height.
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:volcano_flutter/volcano_flutter.dart';
+
+class MarketHeatmap extends StatefulWidget {
+  const MarketHeatmap({super.key});
+
+  @override
+  State<MarketHeatmap> createState() => _MarketHeatmapState();
+}
+
+class _MarketHeatmapState extends State<MarketHeatmap> {
+  final heatmap = HeatmapState(
+    HeatmapNode(id: 'market', label: 'Market', value: 0, children: [
+      HeatmapNode(id: 'tech', label: 'Technology', value: 0, children: [
+        HeatmapNode(id: 'alpha', label: 'Alpha', value: 60, metric: 4.2),
+        HeatmapNode(id: 'beta', label: 'Beta', value: 40, metric: -2.1),
+      ]),
+    ]),
+  );
+
+  @override
+  void dispose() {
+    heatmap.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => HeatmapBackScope(
+    state: heatmap,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HeatmapBackButton(state: heatmap),
+        HeatmapBreadcrumb(state: heatmap),
+        Expanded(child: Heatmap(
+          state: heatmap,
+          interaction: const HeatmapInteraction(showTooltipOnLongClick: true),
+        )),
+      ],
+    ),
+  );
+}
+```
+
+Place `MarketHeatmap` in a bounded region such as the body of a `Scaffold`. Tapping a group header opens the group. Tapping a leaf selects it. `HeatmapBackScope` handles Android system Back while the chart is inside a group. The Back button and breadcrumb work on both platforms.
+
+## Update data and customize cells
+
+| API | Use it for |
+| --- | --- |
+| `HeatmapNode` | Provide an immutable tree with sibling-unique IDs. Positive values determine cell area; the optional signed metric determines color. An explicit ARGB color overrides the scale. |
+| `HeatmapState.updateRoot(nextRoot)` | Replace data while preserving valid navigation and selection paths for the same root ID. |
+| `toDisplayTree()` / `toDisplayTreeWithSources()` | Sort and aggregate small children. Look up the original nodes represented by an Others cell using the selected path. |
+| `HeatmapDisplayPolicy` | Format metrics and control when labels and metrics fit inside a cell. |
+| `HeatmapInteraction` | Configure drill-down, selection, and long-press tooltips. |
+| `HeatmapStyle`, `HeatmapMotion`, `HeatmapLabels` | Customize visual style, motion, and localized accessibility text. |
+| `cellBuilder`, `logoBuilder`, `tooltipBuilder` | Customize cell content, provide app-loaded logos, or render details. |
+| `SignedMetricColorScale`, `HeatmapLegend` | Use a consistent signed color scale and render its legend. |
+
+Default cells announce the label, source value, metric, and selection state even when there is too little space for visual text. The library uses Flutter text measurement and system text scaling.
+
+See the [Dart API reference](https://pub.dev/documentation/volcano_flutter/latest/) and the [runnable example](https://github.com/taewooyo/volcano/tree/main/packages/volcano_flutter#run-the-example-and-tests).

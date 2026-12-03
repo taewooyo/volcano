@@ -1,0 +1,82 @@
+---
+title: Flutter 통합
+description: pub.dev에서 Volcano를 설치하고 Android와 iOS 앱에 대화형 히트맵을 표시합니다.
+---
+
+## Android와 iOS에서 설치하기
+
+Flutter 3.35 이상을 사용하세요. Flutter 앱 디렉터리에서 실행합니다.
+
+```bash
+flutter pub add volcano_flutter
+```
+
+[pub.dev 패키지](https://pub.dev/packages/volcano_flutter)는 Volcano의 레이아웃, 색상, 집계 규칙을 Dart로 구현합니다. `0.1.0`의 지원 대상은 Android와 iOS입니다. Flutter Web과 Desktop은 후속 검증 범위입니다.
+
+## 히트맵 표시하기
+
+화면마다 상태를 한 번 만들고, 화면이 해제될 때 상태에도 `dispose()`를 호출하세요. `Heatmap`에는 너비와 높이가 정해진 영역을 전달합니다.
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:volcano_flutter/volcano_flutter.dart';
+
+class MarketHeatmap extends StatefulWidget {
+  const MarketHeatmap({super.key});
+
+  @override
+  State<MarketHeatmap> createState() => _MarketHeatmapState();
+}
+
+class _MarketHeatmapState extends State<MarketHeatmap> {
+  final heatmap = HeatmapState(
+    HeatmapNode(id: 'market', label: '시장', value: 0, children: [
+      HeatmapNode(id: 'tech', label: '기술', value: 0, children: [
+        HeatmapNode(id: 'alpha', label: '알파', value: 60, metric: 4.2),
+        HeatmapNode(id: 'beta', label: '베타', value: 40, metric: -2.1),
+      ]),
+    ]),
+  );
+
+  @override
+  void dispose() {
+    heatmap.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => HeatmapBackScope(
+    state: heatmap,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HeatmapBackButton(state: heatmap),
+        HeatmapBreadcrumb(state: heatmap),
+        Expanded(child: Heatmap(
+          state: heatmap,
+          interaction: const HeatmapInteraction(showTooltipOnLongClick: true),
+        )),
+      ],
+    ),
+  );
+}
+```
+
+`Scaffold`의 본문처럼 크기가 정해진 영역에 `MarketHeatmap`을 배치하세요. 그룹 헤더를 누르면 해당 그룹이 열리고, 리프 셀을 누르면 선택됩니다. `HeatmapBackScope`는 그룹을 연 상태에서 Android 시스템 뒤로 가기를 처리합니다. 뒤로 가기 버튼과 탐색 경로는 두 플랫폼에서 모두 사용할 수 있습니다.
+
+## 데이터 갱신과 셀 꾸미기
+
+| API | 용도 |
+| --- | --- |
+| `HeatmapNode` | 형제 사이에서 ID가 고유한 불변 트리를 만듭니다. 양수 값이 셀 면적을 결정하고, 부호 있는 지표가 색상을 결정합니다. ARGB 색상을 지정하면 우선 적용됩니다. |
+| `HeatmapState.updateRoot(nextRoot)` | 데이터를 교체합니다. 루트 ID가 같으면 여전히 유효한 탐색 경로와 선택을 유지합니다. |
+| `toDisplayTree()` / `toDisplayTreeWithSources()` | 항목을 정렬하고 작은 항목을 기타 셀로 묶습니다. 선택 경로로 기타 셀이 나타내는 원본 항목을 조회할 수 있습니다. |
+| `HeatmapDisplayPolicy` | 지표 형식과 라벨·지표 표시 조건을 설정합니다. |
+| `HeatmapInteraction` | 그룹 탐색, 셀 선택, 길게 누르기 툴팁을 설정합니다. |
+| `HeatmapStyle`, `HeatmapMotion`, `HeatmapLabels` | 시각 스타일, 애니메이션, 접근성 문구를 설정합니다. |
+| `cellBuilder`, `logoBuilder`, `tooltipBuilder` | 셀과 상세 정보를 꾸미거나 앱이 불러온 로고를 표시합니다. |
+| `SignedMetricColorScale`, `HeatmapLegend` | 부호 있는 지표의 색상 규칙과 범례를 표시합니다. |
+
+기본 셀은 텍스트를 표시할 공간이 부족해도 라벨, 원본 값, 지표, 선택 상태를 스크린 리더에 전달합니다. 텍스트는 Flutter의 측정 방식과 시스템 글자 크기 설정을 따릅니다.
+
+[Dart API 참조](https://pub.dev/documentation/volcano_flutter/latest/) · [실행 가능한 예제](https://github.com/taewooyo/volcano/tree/main/packages/volcano_flutter#run-the-example-and-tests)
